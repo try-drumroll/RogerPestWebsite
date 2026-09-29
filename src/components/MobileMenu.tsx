@@ -13,7 +13,7 @@ import { cities } from "@/content/cities";
 // behind the panel closes the menu on tap, and we lock body scroll while
 // it's open so the page behind doesn't drift.
 
-export function MobileMenu() {
+export function MobileMenu({ hasRecentWork = false }: { hasRecentWork?: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname() ?? "/";
   const isActive = (target: string, exact = false) => {
@@ -153,6 +153,16 @@ export function MobileMenu() {
                 All service areas →
               </MobileLink>
             </MobileSection>
+
+            {hasRecentWork && (
+              <MobileLink
+                href="/recent-work"
+                onClick={() => setOpen(false)}
+                active={isActive("/recent-work")}
+              >
+                Recent Work
+              </MobileLink>
+            )}
 
             <MobileLink
               href="/blog"

@@ -17,11 +17,17 @@ function isActive(pathname: string, target: string, exact = false) {
   return pathname === target || pathname.startsWith(`${target}/`);
 }
 
-export function HeaderNav() {
+export function HeaderNav({ hasRecentWork = false }: { hasRecentWork?: boolean }) {
   const pathname = usePathname() ?? "/";
 
   return (
-    <nav className="hidden lg:flex items-center gap-1 text-sm font-medium text-brand-charcoal">
+    // --nav-px is each item's side padding. The extra Recent Work item only fits
+    // beside the phone CTAs below 1536px with tighter padding.
+    <nav
+      className={`hidden lg:flex items-center gap-1 text-sm font-medium text-brand-charcoal ${
+        hasRecentWork ? "[--nav-px:0.5rem] 2xl:[--nav-px:0.75rem]" : "[--nav-px:0.75rem]"
+      }`}
+    >
       <NavLink href="/" active={isActive(pathname, "/", true)}>
         Home
       </NavLink>
@@ -74,6 +80,12 @@ export function HeaderNav() {
         </DropdownLink>
       </NavDropdown>
 
+      {hasRecentWork && (
+        <NavLink href="/recent-work" active={isActive(pathname, "/recent-work")}>
+          Recent Work
+        </NavLink>
+      )}
+
       <NavLink href="/blog" active={isActive(pathname, "/blog")}>
         Blog
       </NavLink>
@@ -102,7 +114,7 @@ function NavLink({
     <Link
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`relative rounded px-3 py-2 transition-colors ${
+      className={`relative rounded px-(--nav-px) py-2 transition-colors ${
         active
           ? "text-brand-green font-semibold"
           : "hover:text-brand-green hover:bg-brand-tan/10"
@@ -112,7 +124,7 @@ function NavLink({
       {active && (
         <span
           aria-hidden="true"
-          className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-brand-tan"
+          className="absolute left-(--nav-px) right-(--nav-px) -bottom-0.5 h-0.5 rounded-full bg-brand-tan"
         />
       )}
     </Link>
@@ -147,7 +159,7 @@ function NavDropdown({
       <Link
         href={indexHref}
         aria-current={active ? "page" : undefined}
-        className={`relative flex items-center gap-1 rounded px-3 py-2 transition-colors ${
+        className={`relative flex items-center gap-1 rounded px-(--nav-px) py-2 transition-colors ${
           active
             ? "text-brand-green font-semibold"
             : "hover:text-brand-green hover:bg-brand-tan/10"
@@ -158,7 +170,7 @@ function NavDropdown({
         {active && (
           <span
             aria-hidden="true"
-            className="absolute left-3 right-3 -bottom-0.5 h-0.5 rounded-full bg-brand-tan"
+            className="absolute left-(--nav-px) right-(--nav-px) -bottom-0.5 h-0.5 rounded-full bg-brand-tan"
           />
         )}
       </Link>

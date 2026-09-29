@@ -4,13 +4,16 @@ import { business } from "@/content/business";
 import { MobileMenu } from "./MobileMenu";
 import { HeaderNav } from "./HeaderNav";
 import { DualPhoneCTA } from "./DualPhoneCTA";
+import { getRecentWork } from "@/lib/recent-work";
 
 // Sitewide sticky header. Renders the brand mark + utility strip on the
 // server; delegates the desktop nav to <HeaderNav /> (a client component
 // that reads usePathname() to highlight the active section) and the mobile
 // menu to <MobileMenu />.
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  // Same gate as the footer: the nav link appears once the crew has posted a gig.
+  const hasRecentWork = (await getRecentWork()).length > 0;
   return (
     <header className="sticky top-0 z-50 bg-brand-cream/95 backdrop-blur border-b border-brand-tan/30">
       {/* Top utility strip — brand line + hours only. Phone CTAs live in the
@@ -27,8 +30,13 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Main nav row */}
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
+      {/* Main nav row. Gaps tighten when the Recent Work link is in, so it adds
+          no width below 1536px. */}
+      <div
+        className={`mx-auto flex max-w-7xl items-center justify-between px-6 py-3 ${
+          hasRecentWork ? "gap-4 2xl:gap-6" : "gap-6"
+        }`}
+      >
         <Link
           href="/"
           aria-label="Roger's Termite & Pest Control home"
@@ -52,12 +60,12 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <HeaderNav />
+        <HeaderNav hasRecentWork={hasRecentWork} />
 
         {/* Dual phone CTAs — South + North, side by side, both click-to-call */}
         <DualPhoneCTA className="hidden lg:flex" size="md" />
 
-        <MobileMenu />
+        <MobileMenu hasRecentWork={hasRecentWork} />
       </div>
     </header>
   );
