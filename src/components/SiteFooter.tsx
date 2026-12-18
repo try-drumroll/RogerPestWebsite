@@ -178,7 +178,7 @@ export async function SiteFooter() {
         </div>
 
         <div className="mt-6 border-t border-brand-green-light/30 pt-6 text-center text-xs text-brand-cream/70">
-          Reviews powered by{" "}
+          Powered by{" "}
           <a
             href="https://trydrumroll.com"
             target="_blank"
